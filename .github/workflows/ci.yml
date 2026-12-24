@@ -12,7 +12,7 @@ on:
 env:
   # App Configuration
   APP_NAME: Stopwatch
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: Stopwatch.slnx
   PROJECT_PATH: src/Stopwatch
   PROJECT_FILE: src/Stopwatch/Stopwatch.csproj

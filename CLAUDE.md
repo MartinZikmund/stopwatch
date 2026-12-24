@@ -33,14 +33,14 @@ You MUST read the overview resource to understand the complete workflow. The inf
 
 ## Project Overview
 
-Fluent Stopwatch is a cross-platform Uno Platform application built with .NET 10 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It provides stopwatch functionality with lap tracking, history, and customizable interface.
+Fluent Stopwatch is a cross-platform Uno Platform application built with .NET 11 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It provides stopwatch functionality with lap tracking, history, and customizable interface.
 
 ## Build and Development Commands
 
 ### Environment Setup
 ```powershell
-# Install .NET 10 SDK (Windows - primary dev environment)
-# Download from https://dotnet.microsoft.com/download/dotnet/10.0
+# Install .NET 11 SDK (Windows - primary dev environment)
+# Download from https://dotnet.microsoft.com/download/dotnet/11.0
 
 # Install workloads
 dotnet workload restore Stopwatch.slnx
@@ -50,10 +50,10 @@ dotnet workload install wasm-tools
 ### Build Commands
 ```powershell
 # WebAssembly build (recommended for testing) - ~5 seconds
-dotnet build src/Stopwatch/Stopwatch.csproj -f net10.0-browserwasm
+dotnet build src/Stopwatch/Stopwatch.csproj -f net11.0-browserwasm
 
 # Desktop build - ~4 seconds
-dotnet build src/Stopwatch/Stopwatch.csproj -f net10.0-desktop
+dotnet build src/Stopwatch/Stopwatch.csproj -f net11.0-desktop
 
 # DO NOT use full multi-target build - FAILS due to network restrictions blocking Android dependencies
 # dotnet build src/Stopwatch/Stopwatch.csproj
@@ -70,14 +70,14 @@ dotnet format src/Stopwatch/Stopwatch.csproj --verify-no-changes
 
 ### Testing in Browser (WebAssembly)
 ```powershell
-cd src/Stopwatch/bin/Debug/net10.0-browserwasm/wwwroot
+cd src/Stopwatch/bin/Debug/net11.0-browserwasm/wwwroot
 python -m http.server 8080
 # Open http://localhost:8080/
 ```
 
 ### Validation Checklist
 After making code changes, ALWAYS:
-1. Build for WebAssembly: `dotnet build src/Stopwatch/Stopwatch.csproj -f net10.0-browserwasm`
+1. Build for WebAssembly: `dotnet build src/Stopwatch/Stopwatch.csproj -f net11.0-browserwasm`
 2. Check formatting: `dotnet format src/Stopwatch/Stopwatch.csproj --verify-no-changes`
 3. No formal unit tests exist in this repository
 
@@ -120,33 +120,33 @@ After making code changes, ALWAYS:
 - **WindowShell**: Creates scoped `ServiceProvider` for its window; ViewModels resolved from scoped provider when `PageBase` loads
 
 ### Platform Abstractions
-- **Target frameworks**: net10.0-windows10.0.26100, net10.0-android, net10.0-ios, net10.0-desktop, net10.0-browserwasm
+- **Target frameworks**: net11.0-windows10.0.26100, net11.0-android, net11.0-ios, net11.0-desktop, net11.0-browserwasm
 - **UnoSingleProject** mode with conditional compilation (`#if __IOS__`, `#if HAS_UNO`, etc.)
 - **Platform Entry Points**: `Platforms/Desktop/Program.cs`, `Platforms/WebAssembly/Program.cs` (IDBFS enabled), `Platforms/Android/`, `Platforms/iOS/`
 
 ## Key Technologies
 
-- **Uno Platform** SDK 6.5.0-dev.39 (via `src/global.json`)
-- **.NET 10** with C# preview language features
+- **Uno Platform** 7.2 (`Uno.Sdk` 7.2.0-dev.6, via `global.json`)
+- **.NET 11** with C# preview language features
 - **LiteDB** 5.0.21 - Local database (Desktop/WebAssembly/WinUI only)
-- **CommunityToolkit.WinUI** - Controls, converters, and helpers
+- **Community Toolkit** 9 preview - Controls, converters, and helpers. Windows uses the `CommunityToolkit.WinUI.*` packages, the Uno targets `CommunityToolkit.Uno.*` (from the Toolkit's own feed, see `nuget.config`)
 - **MZikmund.Toolkit.WinUI** - Additional WinUI controls
 - **Plugin.InAppBilling** - In-app purchases
 - **Nerdbank.GitVersioning** - Version management
 
 ## Important Files
 
-- `src/Stopwatch/Stopwatch.csproj` - Main project file (Uno.Sdk, UnoFeatures: Hosting, Mvvm, Localization, ThemeService, SkiaRenderer, Skia)
+- `src/Stopwatch/Stopwatch.csproj` - Main project file (Uno.Sdk, UnoFeatures: Configuration, Hosting, Mvvm, Localization, ThemeService)
 - `src/Stopwatch/App.xaml.cs` - DI container configuration and platform-specific service registration
 - `src/Stopwatch/WindowShell.xaml.cs` - Creates scoped ServiceProvider per window
 - `src/.editorconfig` - Code style: **tabs** for indentation, file-scoped namespaces, `_camelCase` for private fields
-- `src/global.json` - Uno SDK version pin
+- `global.json` - Uno SDK version pin
 - `src/Directory.Packages.props` - Centralized package version management
-- `.github/workflows/ci.yml` - CI pipeline (Windows-only, MSBuild, .NET 10)
+- `.github/workflows/ci.yml` - CI pipeline (Windows-only, MSBuild, .NET 11)
 
 ## Known Limitations
 
-- **Full multi-target build FAILS** due to network restrictions blocking Android dependencies (dl.google.com). Always use `-f net10.0-browserwasm` or `-f net10.0-desktop`.
+- **Full multi-target build FAILS** due to network restrictions blocking Android dependencies (dl.google.com). Always use `-f net11.0-browserwasm` or `-f net11.0-desktop`.
 - **XBD001 errors** downloading from dl.google.com are expected. Use single target framework builds.
 - **Package version constraint warnings** are normal and don't affect build success.
 - **CI runs on Windows runners only** and uses MSBuild (`msbuild $env:PROJECT_FILE /r`).
