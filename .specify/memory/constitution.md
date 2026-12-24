@@ -156,7 +156,7 @@ functionality exists.
 
 Every change MUST pass these gates before merge:
 
-1. **Desktop build**: `dotnet build src/Stopwatch/Stopwatch.csproj -f net10.0-desktop`
+1. **Desktop build**: `dotnet build src/Stopwatch/Stopwatch.csproj -f net11.0-desktop`
    MUST succeed with zero errors.
 2. **Code formatting**: `dotnet format src/Stopwatch/Stopwatch.csproj --verify-no-changes`
    MUST pass. Tabs for indentation as defined in `.editorconfig`.
@@ -207,7 +207,7 @@ MCP tools to run the application and confirm correct behavior.
 
 - Full multi-target builds fail due to network restrictions blocking
   Android dependencies. Always use single target framework builds
-  (`-f net10.0-desktop` or `-f net10.0-browserwasm`).
+  (`-f net11.0-desktop` or `-f net11.0-browserwasm`).
 - XBD001 errors from dl.google.com are expected and do not indicate
   real failures.
 

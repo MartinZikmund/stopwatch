@@ -1,11 +1,11 @@
 ﻿<Project Sdk="Uno.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>
-			net10.0-windows10.0.26100;
-			net10.0-android;
-			net10.0-ios;
-			net10.0-desktop;
-			net10.0-browserwasm;
+			net11.0-windows10.0.26100;
+			net11.0-android;
+			net11.0-ios;
+			net11.0-desktop;
+			net11.0-browserwasm;
 		</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
@@ -36,7 +36,7 @@
 
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(TargetFramework)'=='net10.0-browserwasm'">
+	<PropertyGroup Condition="'$(TargetFramework)'=='net11.0-browserwasm'">
 		<WasmShellEnableIDBFS>true</WasmShellEnableIDBFS>
 	</PropertyGroup>
 
