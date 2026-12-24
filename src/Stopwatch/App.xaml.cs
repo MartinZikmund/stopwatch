@@ -131,7 +131,8 @@ public partial class App : Application
 #endif
 		services.AddSingleton<IHistoryService, HistoryService>();
 		services.AddSingleton<IDisplayRequestManager, DisplayRequestManager>();
-		services.AddSingleton<IPreferences, Preferences>();
+		// DI would pick the constructor that takes JsonSerializerOptions and pass unconfigured ones.
+		services.AddSingleton<IPreferences>(_ => new Preferences());
 		services.AddSingleton<IAppPreferences, AppPreferences>();
 
 		services.AddScoped<WindowShellViewModel>();
