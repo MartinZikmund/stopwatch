@@ -40,6 +40,19 @@
 		<WasmShellEnableIDBFS>true</WasmShellEnableIDBFS>
 	</PropertyGroup>
 
+	<!-- Toolkit 9 ships separate packages for Windows and for the Uno targets. -->
+	<ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+		<PackageReference Include="CommunityToolkit.WinUI.Converters" />
+		<PackageReference Include="CommunityToolkit.WinUI.Helpers" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(IsWinAppSdk)' != 'true'">
+		<PackageReference Include="CommunityToolkit.Uno.Controls.SettingsControls" />
+		<PackageReference Include="CommunityToolkit.Uno.Converters" />
+		<PackageReference Include="CommunityToolkit.Uno.Helpers" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="LiteDB" Condition="'$(IsIOS)' != 'true' and '$(IsAndroid)' != 'true'" />
 		<PackageReference Include="MZikmund.Toolkit.WinUI" />

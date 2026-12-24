@@ -129,7 +129,7 @@ After making code changes, ALWAYS:
 - **Uno Platform** 7.2 (`Uno.Sdk` 7.2.0-dev.6, via `global.json`)
 - **.NET 11** with C# preview language features
 - **LiteDB** 5.0.21 - Local database (Desktop/WebAssembly/WinUI only)
-- **CommunityToolkit.WinUI** - Controls, converters, and helpers, as a source copy until it targets Uno 7 (see `src/Stopwatch/ThirdParty/CommunityToolkit/README.md`)
+- **Community Toolkit** 9 preview - Controls, converters, and helpers. Windows uses the `CommunityToolkit.WinUI.*` packages, the Uno targets `CommunityToolkit.Uno.*` (from the Toolkit's own feed, see `nuget.config`)
 - **MZikmund.Toolkit.WinUI** - Additional WinUI controls
 - **Plugin.InAppBilling** - In-app purchases
 - **Nerdbank.GitVersioning** - Version management
